@@ -38,15 +38,18 @@ def elementoDoTopo(p: TpPilha):
         raise IndexError
     
     
-def posFixa(lista: list[str]):
+def posFixa(expressao: str):
     s = ""
     p = TpPilha()
     inicializaPilha(p)
-    
-    for caracter in lista:
+
+    for caracter in expressao:
         if caracter in "0123456789":
             s += caracter
         elif caracter == ".":
+            if pilhaCheia(p):
+                print("Pilha cheia")
+                return
             empilha(p, int(s))
             s = ""
         elif caracter in "+-*/":
@@ -75,8 +78,8 @@ def posFixa(lista: list[str]):
                 else:
                     resp = esquerda // direita
             empilha(p, resp)
-            
-    if pilhaVazia(p):   
+
+    if pilhaVazia(p):
         print("Está faltando um operando")
         return
 
@@ -84,17 +87,20 @@ def posFixa(lista: list[str]):
     if pilhaVazia(p):
         print("O Resultado da operação é: ", resultado)
     else:
-        print("Esta faltando um operador")
+        print("Está faltando um operador")
 
-def main(): 
+def main():
     try:
         arquivo = input("Digite o nome do arquivo que deseja: ")
         with open(arquivo, "r", encoding="utf-8") as arquivo:
             for linha in arquivo:
+                linha = linha.strip()
+                if linha == "":
+                    continue
                 print()
-                linha = linha.strip()         
                 print("A linha é:", linha)
-                posFixa(linha)                       
+                posFixa(linha)
+                
     except FileNotFoundError:
         print("O arquivo digitado não existe. ")
     
